@@ -6,27 +6,9 @@ Even when a custom AMI does **not** have `amazon-ssm-agent` pre-installed, the i
 
 ## Architecture
 
-```text
-User Laptop (AWS CLI + session-manager-plugin)
-   │  (IAM Authentication / HTTPS)
-   ▼
-AWS Systems Manager Control Plane
-   │  (AWS PrivateLink)
-   ▼
-frontend-vpc (10.0.0.0/16) — No IGW, No NAT Gateway
-   ├── Private Subnets (3 AZs: 10.0.253.0/24, 10.0.254.0/24, 10.0.255.0/24)
-   │     ├── ① Boot-time Bootstrap (Custom AMI)
-   │     │     └── instance01 ──443 (S3 Prefix List)──► Private Route Tables ──► S3 Gateway Endpoint (Free) ──► S3 (amazon-ssm-agent.deb)
-   │     │
-   │     ├── ② Session Manager Runtime
-   │     │     └── instances 01..03 ──443 (SG-to-SG)──► Interface Endpoints (ssm, ssmmessages, ec2messages)
-   │     │
-   │     └── EC2 Fleet (t3.micro)
-   │           ├── frontend-private-instance01 (Custom Ubuntu 24.04 AMI - no SSM agent, installed via user_data)
-   │           ├── frontend-private-instance02 (Canonical Ubuntu 24.04 LTS - pre-installed snap agent)
-   │           └── frontend-private-instance03 (Amazon Linux 2 - pre-installed agent)
-   └── ✗ Internet (no route)
-```
+Working in Progress
+
+
 
 ## Project Structure
 
